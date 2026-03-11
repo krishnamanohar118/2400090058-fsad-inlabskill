@@ -1,0 +1,327 @@
+# CLASS DIAGRAM & RELATIONSHIPS
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│         PACKAGE: com.klef.fsad.exam                         │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────┐
+│      PRODUCT CLASS       │
+├──────────────────────────┤
+│ Properties:              │
+│ - id: int               │
+│ - name: String          │
+│ - description: String   │
+│ - date: java.sql.Date   │
+│ - status: String        │
+├──────────────────────────┤
+│ Methods:                 │
+│ + getId()               │
+│ + setId(int)            │
+│ + getName()             │
+│ + setName(String)       │
+│ + getDescription()      │
+│ + setDescription(String)│
+│ + getDate()             │
+│ + setDate(Date)         │
+│ + getStatus()           │
+│ + setStatus(String)     │
+│ + toString()            │
+└──────────────────────────┘
+           △
+           │ uses (data container)
+           │
+┌──────────────────────────────────────┐
+│  DATABASE CONNECTION CLASS           │
+├──────────────────────────────────────┤
+│ Static Methods:                      │
+│ + getConnection():Connection         │
+│ + closeConnection(Connection):void   │
+├──────────────────────────────────────┤
+│ Constants:                           │
+│ - DB_DRIVER = MySQL JDBC Driver     │
+│ - DB_URL = jdbc:mysql://...         │
+│ - DB_USER = root                    │
+│ - DB_PASSWORD = root                │
+└──────────────────────────────────────┘
+           △
+           │ uses
+           │
+┌────────────────────────────────────────────────┐
+│       CLIENT DEMO CLASS (Main Application)     │
+├────────────────────────────────────────────────┤
+│ Methods:                                       │
+│ + insertProduct(Product):boolean               │
+│   └─ INSERT INTO database                      │
+│   └─ Auto-generate ID                          │
+│ + updateProduct(Product):boolean               │
+│   └─ UPDATE database WHERE id = ?              │
+│ + displayAllProducts():void                    │
+│   └─ SELECT all from database                  │
+│ + createProductTable():void                    │
+│   └─ CREATE TABLE if not exists                │
+│ + main(String[]):void                          │
+│   └─ Execute all operations                    │
+└────────────────────────────────────────────────┘
+
+
+DATA FLOW DIAGRAM
+═══════════════════════════════════════════════════
+
+┌─────────────────┐
+│  ClientDemo     │
+│   (Main App)    │
+└────────┬────────┘
+         │
+    ┌────┴──┬──────┬─────────┐
+    │       │      │         │
+    ▼       ▼      ▼         ▼
+  CREATE UPDATE INSERT  SELECT
+  TABLE   RECORD RECORD RECORDS
+    │      │      │       │
+    ├──────┼──────┼───────┤
+    │      │      │       │
+    └──────┴──────┴───────┘
+         │
+         ▼
+┌─────────────────────────────┐
+│  DatabaseConnection         │
+│  (getConnection/close)      │
+└────────────┬────────────────┘
+             │
+             ▼
+    ┌─────────────────────┐
+    │   MySQL Database    │
+    │   (fsadexam)        │
+    ├─────────────────────┤
+    │  TABLE: product     │
+    │  ├─ id (PK, AI)     │
+    │  ├─ name            │
+    │  ├─ description     │
+    │  ├─ date            │
+    │  └─ status          │
+    └─────────────────────┘
+
+
+OPERATION FLOW
+═══════════════════════════════════════════════════
+
+OPERATION 1: INSERT NEW PRODUCT
+──────────────────────────────────────────────────
+
+Create Product Object
+        ↓
+insertProduct(product)
+        ↓
+Get Database Connection
+        ↓
+Execute SQL INSERT with Auto-ID
+        ↓
+Get Generated Key (ID)
+        ↓
+Set ID on Product Object
+        ↓
+Return true + Display Success
+
+
+OPERATION 2: UPDATE EXISTING PRODUCT
+──────────────────────────────────────────────────
+
+Modify Product Fields
+        ↓
+updateProduct(product)
+        ↓
+Get Database Connection
+        ↓
+Execute SQL UPDATE WHERE id = product.getId()
+        ↓
+Check Rows Affected
+        ↓
+Return true/false + Display Result
+
+
+SQL OPERATIONS
+═══════════════════════════════════════════════════
+
+INSERT:
+-------
+INSERT INTO product(name, description, date, status) 
+VALUES(?, ?, ?, ?)
+Returns: Generated ID
+
+UPDATE:
+-------
+UPDATE product 
+SET name=?, description=?, date=?, status=? 
+WHERE id=?
+Returns: Rows Affected Count
+
+SELECT:
+-------
+SELECT * FROM product
+Returns: ResultSet of all products
+
+CREATE TABLE:
+-------
+CREATE TABLE IF NOT EXISTS product(
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  description TEXT,
+  date DATE,
+  status VARCHAR(50) NOT NULL
+)
+
+
+PACKAGE HIERARCHY
+═══════════════════════════════════════════════════
+
+com
+├── klef
+    ├── fsad
+        └── exam
+            ├── Product.java                ← Entity
+            ├── DatabaseConnection.java     ← Utility
+            └── ClientDemo.java             ← Main Entry Point
+
+
+FILE ORGANIZATION
+═══════════════════════════════════════════════════
+
+Source Files:
+  e:\full stack lab\src\
+    └── com\klef\fsad\exam\
+        ├── Product.java
+        ├── DatabaseConnection.java
+        └── ClientDemo.java
+
+Configuration:
+  e:\full stack lab\
+    ├── database_setup.sql
+    ├── compile.bat
+    └── run.bat
+
+Documentation:
+  e:\full stack lab\
+    ├── README.md
+    ├── QUICKSTART.txt
+    ├── PROJECT_SUMMARY.md
+    └── DIAGRAM.txt (this file)
+
+Compiled Classes:
+  e:\full stack lab\bin\
+    └── com\klef\fsad\exam\
+        ├── Product.class
+        ├── DatabaseConnection.class
+        └── ClientDemo.class
+
+External Libraries:
+  e:\full stack lab\lib\
+    └── mysql-connector-java-8.0.X.jar
+
+
+EXECUTION FLOW
+═══════════════════════════════════════════════════
+
+1. Compilation Phase:
+   Source Files → Javac → Compiled .class files
+
+2. Runtime Phase:
+   JavaVM reads .class files
+      ↓
+   Loads DatabaseConnection class
+      ↓
+   Loads Product class
+      ↓
+   Loads ClientDemo class
+      ↓
+   Executes main() method
+      ↓
+   1. Create Product Table (if not exists)
+      2. Insert 3 Sample Products (with auto-ID)
+      3. Display All Products
+      4. Update Products
+      5. Display All Products Again
+      ↓
+   Application terminates
+
+
+ERROR HANDLING HIERARCHY
+═══════════════════════════════════════════════════
+
+Try-Catch Blocks Cover:
+
+Connection Level:
+├─ ClassNotFoundException (Driver not found)
+└─ SQLException (Connection issues)
+
+Operation Level:
+├─ SQLException (SQL errors)
+└─ Index Out of Bounds (Data processing)
+
+Resource Level:
+├─ Connection close failures
+└─ PreparedStatement close failures
+
+All Errors Logged with:
+├─ Error Type
+├─ Error Message
+└─ Stack Trace (if verbose mode enabled)
+```
+
+---
+
+## EXECUTION SEQUENCE
+
+```
+START
+│
+├─ main() method called
+│
+├─ System.out: Print banner
+│
+├─ createProductTable()
+│  └─ CREATE TABLE IF NOT EXISTS
+│
+├─ insertProduct(product1)
+│  ├─ Connection acquired
+│  ├─ INSERT executed
+│  ├─ ID generated & retrieved
+│  ├─ success message printed
+│  └─ Connection closed
+│
+├─ insertProduct(product2)
+│  └─ (Same as product1)
+│
+├─ insertProduct(product3)
+│  └─ (Same as product1)
+│
+├─ displayAllProducts()
+│  ├─ Connection acquired
+│  ├─ SELECT * executed
+│  ├─ Results formatted
+│  ├─ All records printed
+│  └─ Connection closed
+│
+├─ updateProduct(product1)
+│  ├─ Connection acquired
+│  ├─ UPDATE executed
+│  ├─ Success message printed
+│  └─ Connection closed
+│
+├─ updateProduct(product2)
+│  └─ (Same as product1)
+│
+├─ updateProduct(product3)
+│  └─ (Same as product1)
+│
+├─ displayAllProducts()
+│  └─ (Final display of updated records)
+│
+├─ System.out: Print completion message
+│
+END
+```
+
+---
+
+This diagram shows the complete architecture, data flow, and execution sequence of the Product Management System.

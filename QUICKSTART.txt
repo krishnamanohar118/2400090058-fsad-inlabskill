@@ -1,0 +1,69 @@
+# QUICK START GUIDE
+
+## Files Created
+
+✓ **Product.java** - Entity class with ID, Name, Description, Date, Status
+✓ **DatabaseConnection.java** - Database utility class
+✓ **ClientDemo.java** - Main application class with INSERT and UPDATE operations
+✓ **database_setup.sql** - SQL script to create database and tables
+✓ **compile.bat** - Script to compile the project
+✓ **run.bat** - Script to run the project
+
+All files are in the correct package: **com.klef.fsad.exam**
+
+## Database Name: **fsadexam**
+
+---
+
+## SETUP STEPS (3 Simple Steps)
+
+### STEP 1: Download MySQL JDBC Driver
+1. Download from: https://dev.mysql.com/downloads/connector/j/
+2. Extract and copy: `mysql-connector-java-8.0.X.jar`
+3. Place in the `lib\` folder
+
+### STEP 2: Create Database
+1. Open MySQL Command Prompt or Workbench
+2. Copy-paste contents from `database_setup.sql`
+3. OR execute in command line:
+   ```
+   mysql -u root -p < database_setup.sql
+   ```
+
+### STEP 3: Compile and Run
+1. **To Compile**: Double-click `compile.bat`
+2. **To Run**: Double-click `run.bat`
+
+---
+
+## TROUBLESHOOTING
+
+**Problem**: "Can't connect to MySQL server"
+- Ensure MySQL is running
+- Check credentials in DatabaseConnection.java (default: root/root)
+- Verify database 'fsadexam' exists
+
+**Problem**: "JDBC Driver not found"
+- Download mysql-connector-java-8.0.X.jar
+- Place in lib\ directory
+- Ensure filename matches in compile.bat
+
+**Problem**: Compilation errors
+- Check that all 3 Java files are in: src\com\klef\fsad\exam\
+- Ensure JDK is installed (java -version)
+
+---
+
+## PROGRAM FEATURES
+
+The application demonstrates:
+1. **INSERT Operation**: Creates 3 sample products with auto-generated IDs
+2. **UPDATE Operation**: Modifies Name, Description, and Status fields based on ID
+3. **SELECT Operation**: Displays all products from database
+4. **Auto-ID Generation**: ID automatically assigned by database
+
+---
+
+## PROJECT COMPLETED ✓
+
+All required components are created and ready to use!
